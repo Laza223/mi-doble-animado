@@ -8,7 +8,7 @@ Lo que falta para cerrar la landing. Nada de esto se inventó: lo que no está, 
 |---|---|---|
 | Texto de términos (incluye "sin devoluciones") | Lazar | `src/app/terminos/page.tsx` |
 | Credenciales de Mercado Pago (`MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET`) y compra con usuarios de prueba | Lazar las carga en `.env.local` (la aplicación se crea en la cuenta que cobra, ver abajo) | `.env.example` lista las variables |
-| Aplicación de Mercado Pago (Checkout Pro, **API de Orders**): formulario cargado en la cuenta que cobra; falta tildar términos y tocar "Crear aplicación" | Lazar | developers.mercadopago.com > Tus integraciones |
+| Aplicación de Mercado Pago (Checkout Pro, **API de Orders**): creada, id 2024660519500103 | — | developers.mercadopago.com > Tus integraciones |
 | Webhook de Mercado Pago: se configura recién con la dirección pública (`<dominio>/api/webhooks/mercadopago`, evento **Order (Mercado Pago)**) | Al desplegar | Panel de la aplicación > Webhooks |
 | Probar con credenciales de prueba que MP acepte `not_allowed_types: ticket, atm, bank_transfer` y que la vuelta llegue a `/descarga/<token>` | Con credenciales | `src/server/payments/mp-gateway.ts` |
 | Credenciales de producción: piden rubro, sitio web y un reCAPTCHA | Lazar, al desplegar | Panel de la aplicación > Producción |
@@ -17,7 +17,8 @@ Lo que falta para cerrar la landing. Nada de esto se inventó: lo que no está, 
 | Mail donde llegan los avisos de doble cobro o monto distinto | Lazar | `OPERATOR_EMAIL` |
 | Subir el ZIP y el PDF al bucket privado `kit` | Kit | Nombres en `src/server/kit.ts`: `mi-doble-animado.zip` y `mi-doble-animado-metodo.pdf` |
 | Tamaño del ZIP: el plan gratis de Supabase corta en 50 MB por archivo | Kit / Lazar | Si pesa más: plan pago de Supabase u otro lugar para el archivo |
-| Proyecto de Supabase (gratis) y dónde se publica la web | Lazar da el OK | No se creó ninguno. **Vercel gratis (Hobby) prohíbe uso comercial**: propuesta Netlify gratis, que lo permite |
+| Base: Supabase gratis `mi-doble-animado` (São Paulo) en la cuenta de la pareja de Lazar, con tablas, permisos y bucket `kit` cargados. Web: proyecto `mi-doble-animado` en el Vercel Pro de Lazar (funciones en São Paulo, `vercel.json`) | — | Variables ya cargadas: `APP_URL`, `SALES_OPEN=false`, `PAYMENT_GATEWAY`, `SUPABASE_URL` |
+| Variables secretas en Vercel: `SUPABASE_SECRET_KEY` (Supabase > Project Settings > API Keys), `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET` | Lazar las pega | Vercel > mi-doble-animado > Settings > Environment Variables |
 | Medios de pago: quedó igual que Reel al Toque (solo al instante, sin efectivo ni transferencia) | Lazar confirma | `src/server/payments/mp-gateway.ts` |
 
 ## Datos del kit que la página no dice todavía
