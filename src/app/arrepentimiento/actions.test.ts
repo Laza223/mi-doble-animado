@@ -59,3 +59,14 @@ describe('botón de arrepentimiento', () => {
     expect(state.error).toMatch(/Probá de nuevo/)
   })
 })
+
+describe('motivo', () => {
+  it('saca caracteres nulos y no corta un emoji a la mitad', async () => {
+    const motivo = 'a\u0000b' + '😀'.repeat(600)
+    await requestWithdrawal({}, form({ email: 'ana@example.com', operacion: '1', motivo }))
+    const reason = (createWithdrawal.mock.calls[0]![0] as { reason: string }).reason
+    expect(reason.includes('\u0000')).toBe(false)
+    expect(Array.from(reason)).toHaveLength(500)
+    expect(reason.endsWith('😀')).toBe(true)
+  })
+})

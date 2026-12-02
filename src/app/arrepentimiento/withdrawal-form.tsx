@@ -18,8 +18,9 @@ export function WithdrawalForm() {
           {state.code}
         </p>
         <p className="text-ink/80">
-          Guardalo: con este código seguís tu pedido. Lo revisamos y te respondemos dentro de las 24 horas al mail que
-          dejaste. Si no descargaste el kit, te devolvemos el total por Mercado Pago.
+          Guardalo como comprobante y citalo si nos escribís por Instagram. Revisamos tu compra y te escribimos al mail
+          que dejaste. Si algún dato no coincide con una compra, te escribimos para confirmarlo. Si no descargaste el kit,
+          te devolvemos el total por Mercado Pago.
         </p>
       </div>
     )

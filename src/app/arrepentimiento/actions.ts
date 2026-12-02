@@ -24,7 +24,8 @@ export async function requestWithdrawal(_prev: WithdrawalState, formData: FormDa
   const rawReason = formData.get('motivo')
   const email = parseEmail(rawEmail)
   const operation = typeof rawOperation === 'string' ? rawOperation.replace(/[\s.#]/g, '') : ''
-  const reasonText = typeof rawReason === 'string' ? rawReason.trim().slice(0, 500) : ''
+  // Sin caracteres nulos (Postgres los rechaza) y cortado por caracteres, no por mitades de emoji.
+  const reasonText = typeof rawReason === 'string' ? Array.from(rawReason.replace(/\u0000/g, '').replace(/\r\n/g, '\n').trim()).slice(0, 500).join('') : ''
   const keep = {
     email: typeof rawEmail === 'string' ? rawEmail.slice(0, 254) : '',
     operation: operation.slice(0, 80),
