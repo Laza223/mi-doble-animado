@@ -397,6 +397,9 @@ export default async function HomePage() {
             <Link href="/terminos" className="inline-flex min-h-11 items-center underline underline-offset-4">
               Términos
             </Link>
+            <Link href="/arrepentimiento" className="inline-flex min-h-11 items-center underline underline-offset-4">
+              Botón de arrepentimiento
+            </Link>
             {offer.salesOpen ? (
               <Link href="/recuperar" className="inline-flex min-h-11 items-center underline underline-offset-4">
                 Recuperar mi descarga

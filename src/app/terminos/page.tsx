@@ -8,10 +8,8 @@ import { ACCOUNTS, REQUIREMENT } from '@/lib/site'
 
 export const metadata: Metadata = { title: 'Términos y privacidad — Mi Doble Animado' }
 
-// BORRADOR (2026-12-02) propuesto por Claude a pedido de Lazar. Los textos legales los aprueba Lazar
-// (BRIEF): no prender SALES_OPEN hasta que confirme este texto y complete lo que está entre [corchetes].
+// Texto aprobado por Lazar (2026-12-02). Sin datos del vendedor y sin cláusula de agencias: decisión suya.
 const UPDATED = '2 de diciembre de 2026'
-const SELLER = '[nombre o razón social y CUIT de quien vende]'
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -82,7 +80,6 @@ export default function TermsPage() {
           No podés revender, compartir, regalar ni publicar el ZIP, el PDF o partes de ellos, ni usarlos para armar un
           producto parecido para vender. Cada persona que lo use necesita su propio acceso.
         </p>
-        <p>[A definir: si una agencia o equipo puede usar un solo acceso para varios clientes o personas.]</p>
       </Section>
 
       <Section title="5. Arrepentimiento y devoluciones">
@@ -92,8 +89,12 @@ export default function TermsPage() {
           arrepentimiento (artículo 1116 del Código Civil y Comercial).
         </p>
         <p>
-          Para arrepentirte, escribinos por mensaje de Instagram con tu mail y el número de operación. Si no hubo descargas,
-          te devolvemos el total por Mercado Pago y se cierra tu acceso.
+          Para arrepentirte, usá el{' '}
+          <Link href="/arrepentimiento" className="underline underline-offset-2">
+            botón de arrepentimiento
+          </Link>{' '}
+          con tu mail y el número de operación: te damos un código de seguimiento en el momento. Si no hubo descargas, te
+          devolvemos el total por Mercado Pago y se cierra tu acceso.
         </p>
         <p>
           Si Mercado Pago te cobró dos veces o un monto distinto del que figuraba, te devolvemos la diferencia sin que
@@ -123,8 +124,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section title="7. Quién vende y cómo contactarnos">
-        <p>Vende: {SELLER}.</p>
+      <Section title="7. Contacto">
         <p>Contacto: por mensaje de Instagram a {handles}.</p>
         <p>
           Estos términos se rigen por las leyes de la República Argentina. Si cambian, la versión nueva no afecta compras
