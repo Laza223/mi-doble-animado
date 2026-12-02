@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-01T21:49:49.549Z",
+        "reason": "Claude: Arial is the safe fallback inside transactional email HTML (mail clients do not load web fonts); inherited from the sibling repo mailer"
+      }
+    ]
+  }
+}

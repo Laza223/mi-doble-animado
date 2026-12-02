@@ -1,0 +1,6 @@
+# Builds de dependencias aprobados (pnpm 10; sin esto: ERR_PNPM_IGNORED_BUILDS)
+allowBuilds:
+  esbuild: true
+  unrs-resolver: true
+  supabase: true
+  sharp: true

@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+
+/*
+  Mi Doble Animado — paleta azul elegida por Lazar (2026-12-01). Cada color tiene UN trabajo:
+
+    ink     #0F1C30  texto, contornos y bandas oscuras
+    action  #304A6E  ACCIÓN. Solo el botón que pide algo (dejar el mail, comprar). No decora nada.
+    sky     #C0D0EF  fondos claros; sobre banda oscura es el color del botón de acción (invertido)
+    mid     #668DC0  acompaña: palabra resaltada del título, números de paso, detalles. Nunca pide.
+    neutral #C2C6CE  bordes finos, lo apagado, lo pendiente
+
+  Derivados (misma familia, solo aclarados u oscurecidos): page y tint salen de sky; action-dark de action.
+  Contraste: blanco sobre action 9:1 · ink sobre sky 11:1 · mid solo en texto grande o sobre ink (5:1).
+  Rojo y verde: solo mensajes de formulario.
+
+  Forma "figurita": borde de 2 px en ink y sombra dura corrida, como recortado del mismo dibujo que el doble.
+*/
+@theme {
+  --color-ink: #0f1c30;
+  --color-action: #304a6e;
+  --color-action-dark: #253b59;
+  --color-sky: #c0d0ef;
+  --color-mid: #668dc0;
+  --color-neutral: #c2c6ce;
+  --color-page: #f3f6fc;
+  --color-tint: #e2e9f7;
+
+  --color-ok: #1f7a4d;
+  --color-ok-soft: #e6f4ec;
+  --color-stop: #b42318;
+  --color-stop-soft: #fdecea;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-sticker: 4px 4px 0 0 var(--color-ink);
+  --shadow-sticker-sm: 2px 2px 0 0 var(--color-ink);
+  --shadow-sticker-mid: 4px 4px 0 0 var(--color-mid);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-mid);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* El doble. Entra con un saltito cuando su sección aparece y después respira. */
+@keyframes doble-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.9) rotate(-4deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.03) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes doble-breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.012);
+  }
+}
+@keyframes doble-sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+.doble {
+  transform-origin: 50% 100%;
+  animation: doble-breathe 4s ease-in-out infinite;
+}
+.doble-in {
+  animation:
+    doble-pop 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) both,
+    doble-breathe 4s ease-in-out 0.55s infinite;
+}
+.doble-hero {
+  animation:
+    doble-pop 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) both,
+    doble-sway 3.2s ease-in-out 0.6s infinite;
+}
+
+/* El carrusel de las tres cuentas: se desliza con el dedo, sin barra a la vista. */
+.snap-strip {
+  scrollbar-width: none;
+}
+.snap-strip::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .doble,
+  .doble-in,
+  .doble-hero {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
