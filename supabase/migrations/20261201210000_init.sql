@@ -69,6 +69,9 @@ alter table public.visits enable row level security;
 alter table public.orders enable row level security;
 alter table public.downloads enable row level security;
 revoke all on public.leads, public.visits, public.orders, public.downloads from anon, authenticated;
+-- Solo el servidor (service_role) toca las tablas. Explícito: los proyectos nuevos de Supabase pueden no dar
+-- permisos automáticos a las tablas nuevas.
+grant select, insert, update, delete on public.leads, public.visits, public.orders, public.downloads to service_role;
 
 -- El kit (ZIP y PDF): bucket privado. Se baja solo con un link firmado que arma el servidor.
 insert into storage.buckets (id, name, public)
